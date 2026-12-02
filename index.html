@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendation Engine | Internships, Projects, and Learning</title>
+  <meta name="description" content="Get personalized suggestions for internships, projects, and learning resources based on your skills, interests, and career goal.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">Recommendation Engine</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <h1>Find what to do next</h1>
+      <p>Enter your skills, interests, and career goal. We'll suggest internships, projects, and learning resources that fit you.</p>
+    </section>
+
+    <section class="panel">
+      <form id="rec-form" autocomplete="off">
+
+        <label class="field-label" for="skills">Skills you have <span>(comma separated)</span></label>
+        <input type="text" id="skills" placeholder="e.g. Python, SQL, HTML, CSS">
+
+        <label class="field-label" for="interests">Your interests <span>(what do you enjoy?)</span></label>
+        <textarea id="interests" rows="3" placeholder="e.g. data, dashboards, websites, security, helping people"></textarea>
+
+        <div class="row">
+          <div class="col">
+            <label class="field-label" for="goal">Career goal</label>
+            <select id="goal">
+              <option value="">Any</option>
+              <option value="data">Data Science &amp; Analytics</option>
+              <option value="ml">Machine Learning &amp; AI</option>
+              <option value="software">Software Development</option>
+              <option value="web">Web Development</option>
+              <option value="cyber">Cybersecurity</option>
+              <option value="cloud">Cloud &amp; DevOps</option>
+              <option value="design">UX/UI Design</option>
+              <option value="product">Product Management</option>
+            </select>
+          </div>
+          <div class="col">
+            <label class="field-label" for="level">Your level</label>
+            <select id="level">
+              <option value="any">Any level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Get my recommendations</button>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="section-block">
+        <h2>Internships</h2>
+        <p class="results-note">Roles you could apply for, ranked by fit.</p>
+        <div id="list-internship" class="result-list"></div>
+      </div>
+
+      <div class="section-block">
+        <h2>Projects</h2>
+        <p class="results-note">Things to build that strengthen your profile.</p>
+        <div id="list-project" class="result-list"></div>
+      </div>
+
+      <div class="section-block">
+        <h2>Learning resources</h2>
+        <p class="results-note">Courses and guides to fill your skill gaps.</p>
+        <div id="list-resource" class="result-list"></div>
+      </div>
+
+      <button type="button" id="again-btn" class="secondary-btn">Try different answers</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Your answers stay in your browser and are not stored.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
